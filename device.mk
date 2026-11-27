@@ -415,7 +415,8 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service
+    android.hardware.power-service \
+    vendor.aospa.power
 
 # Public libraries
 PRODUCT_COPY_FILES += \
