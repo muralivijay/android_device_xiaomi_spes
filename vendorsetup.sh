@@ -8,7 +8,7 @@ sleep 1
 
 # Kernel & Vendor Sources
 git clone --depth=1 https://github.com/muralivijay/android_vendor_xiaomi_spes.git -b 17 vendor/xiaomi/spes
-git clone --depth=1 https://github.com/muralivijay/kernel_xiaomi_spes -b main-a16-sm8250-base kernel/xiaomi/sm6225
+git clone --depth=1 https://github.com/muralivijay/kernel_xiaomi_spes -b main-a16-sm8250-base kernel/xiaomi/spes
 
 # Hardware/Xiaomi
 rm -fr hardware/xiaomi/interfaces/xiaomi/hardware/mtdservice/1.3
