@@ -1,8 +1,11 @@
 #
 # Copyright (C) 2022 The LineageOS Project
+#           (C) 2026 Paranoid Android
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+
+ifeq (aospa_spes,$(TARGET_PRODUCT))
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
@@ -11,16 +14,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from spes/spesn device
 $(call inherit-product, device/xiaomi/spes/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
-
-# infinity stuffs
-INFINITY_BUILD_TYPE := UNOFFICIAL
-WITH_GAPPS := false
-INFINITY_MAINTAINER := Muralidharan K
+# Inherit from the AOSPA configuration.
+$(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
 # Product Specifics
-PRODUCT_NAME := infinity_spes
+PRODUCT_NAME := aospa_spes
 PRODUCT_DEVICE := spes
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := Redmi Note 11
@@ -31,14 +29,13 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 # Boot animaton
 TARGET_BOOT_ANIMATION_RES := 1080
 
+# BLUR
+TARGET_USES_BLUR := false
+
 # Disable EPPE
 TARGET_DISABLE_EPPE := true
 
-# Android GO
-$(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
-
-# Overlay
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
-
 # Fingerprint
 BUILD_FINGERPRINT := "Redmi/spes/spes:13/TKQ1.221114.001/V14.0.5.0.TGCINXM:user/release-keys"
+
+endif

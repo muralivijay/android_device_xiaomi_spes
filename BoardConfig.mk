@@ -1,5 +1,6 @@
 #
 # Copyright (C) 2022 The LineageOS Project
+#           (C) 2026 Paranoid Android
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -257,8 +258,10 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 # Sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
-# SurfaceFlinger
-TARGET_USE_AOSP_SURFACEFLINGER := true
+# UFS
+SOONG_CONFIG_NAMESPACES += ufsbsg
+SOONG_CONFIG_ufsbsg += ufsframework
+SOONG_CONFIG_ufsbsg_ufsframework := bsg
 
 # VNDK
 BOARD_VNDK_VERSION := current
@@ -267,6 +270,7 @@ BOARD_VNDK_VERSION := current
 include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
+include vendor/aospa/sepolicy/libion/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 ifdef CR_VERSION
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private-cr
