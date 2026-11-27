@@ -144,6 +144,9 @@ PRODUCT_COPY_FILES += \
 # BLUR
 TARGET_SUPPORTS_BLUR := false
 
+# Board
+TARGET_BOARD_PLATFORM := bengal
+
 # Bluetooth
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.1 \
