@@ -19,10 +19,6 @@ echo -e "${color}cloning audio HAL ${end}"
 rm -rf vendor/qcom/opensource/audio-hal/primary-hal
 git clone https://github.com/muralivijay/android_hardware_qcom_audio.git -b lineage-24.0-caf-sm8250 vendor/qcom/opensource/audio-hal/primary-hal
 
-echo -e "${color}cloning display HAL ${end}"
-rm -rf hardware/qcom/display
-git clone https://github.com/muralivijay/android_hardware_qcom_display.git -b lineage-24.0-caf-sm8250 hardware/qcom/display
-
 # patchs
 echo -e "${color}apply patch to remove sounddose from audio interfaces ${end}"
 cp device/xiaomi/spes/patchs/0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch hardware/interfaces
