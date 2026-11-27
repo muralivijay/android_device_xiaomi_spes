@@ -17,7 +17,7 @@ rm -fr hardware/xiaomi/interfaces/xiaomi/hardware/mfidoca/1.0
 # HALS
 echo -e "${color}cloning audio HAL ${end}"
 rm -rf vendor/qcom/opensource/audio-hal/primary-hal
-git clone https://github.com/muralivijay/android_hardware_qcom_audio.git -b lineage-24.0-caf-sm8250 vendor/qcom/opensource/audio-hal/primary-hal
+git clone https://github.com/muralivijay/android_hardware_qcom_audio.git -b celerity-bengal vendor/qcom/opensource/audio-hal/primary-hal
 
 # patchs
 echo -e "${color}apply patch to remove sounddose from audio interfaces ${end}"
