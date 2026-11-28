@@ -267,7 +267,7 @@ BOARD_VNDK_VERSION := current
 
 # Sepolicy
 include vendor/aospa/sepolicy/libion/sepolicy.mk
-include device/xiaomi/sepolicy/SEPolicy.mk
+#include device/xiaomi/sepolicy/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
