@@ -40,9 +40,15 @@ on property:sys.boot_completed=1
     # Otherwise, contiguous discards can be merged
     write /sys/block/sda/queue/discard_max_bytes 134217728
 
-    # Back to default VM settings
-    write /proc/sys/vm/dirty_expire_centisecs 3000
-    write /proc/sys/vm/dirty_background_ratio 10
+    # Cap dirty page buildup to prevent UFS writeback stalls & SystemUI freezes on large downloads
+    write /proc/sys/vm/dirty_background_bytes 16777216
+    write /proc/sys/vm/dirty_bytes 67108864
+    write /proc/sys/vm/dirty_writeback_centisecs 200
+    write /proc/sys/vm/dirty_expire_centisecs 500
+
+    # Optimize zRAM page-fault latency so cold anon pages use free zRAM
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/watermark_scale_factor 30
 
     # Setup runtime cpusets
     write /dev/cpuset/top-app/cpus 0-7
