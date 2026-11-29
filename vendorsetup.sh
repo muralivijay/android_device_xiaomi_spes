@@ -33,6 +33,17 @@ rm -fr hardware/xiaomi/interfaces/xiaomi/hardware/mfidoca/1.0
 echo -e "${color}cloning audio HAL ${end}"
 git clone https://github.com/muralivijay/android_hardware_qcom_audio.git -b celerity-bengal vendor/qcom/opensource/audio-hal/primary-hal
 
+# Replace QCOM sm8250 media HAL with LineageOS version (idempotent)
+MEDIA_HAL_DIR="hardware/qcom/media"
+LOS_MEDIA_REPO="https://github.com/LineageOS/android_hardware_qcom_media"
+LOS_MEDIA_BRANCH="lineage-24.0-caf-sm8250"
+
+if [ ! -d "$MEDIA_HAL_DIR/.git" ] || ! git -C "$MEDIA_HAL_DIR" remote -v 2>/dev/null | grep -q "LineageOS/android_hardware_qcom_media"; then
+    echo -e "${color}Cloning LineageOS media HAL ($LOS_MEDIA_BRANCH) into $MEDIA_HAL_DIR... ${end}"
+    rm -rf "$MEDIA_HAL_DIR"
+    git clone --depth=1 "$LOS_MEDIA_REPO" -b "$LOS_MEDIA_BRANCH" "$MEDIA_HAL_DIR"
+fi
+
 # patchs
 echo -e "${color}apply patch to remove sounddose from audio interfaces ${end}"
 cp device/xiaomi/spes/patchs/0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch hardware/interfaces
