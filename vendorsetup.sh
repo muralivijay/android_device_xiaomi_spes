@@ -31,7 +31,6 @@ rm -fr hardware/xiaomi/interfaces/xiaomi/hardware/mfidoca/1.0
 
 # HALS
 echo -e "${color}cloning audio HAL ${end}"
-rm -rf vendor/qcom/opensource/audio-hal/primary-hal
 git clone https://github.com/muralivijay/android_hardware_qcom_audio.git -b celerity-bengal vendor/qcom/opensource/audio-hal/primary-hal
 
 # patchs
