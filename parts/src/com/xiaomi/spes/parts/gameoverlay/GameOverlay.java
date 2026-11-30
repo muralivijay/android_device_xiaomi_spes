@@ -26,6 +26,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.GestureDetector;
 import android.view.Gravity;
@@ -180,6 +181,10 @@ public class GameOverlay {
 
     public void show() {
         if (mIsShowing) return;
+        if (!Settings.canDrawOverlays(mContext)) {
+            Log.w("GameOverlay", "Overlay permission not granted, not showing");
+            return;
+        }
 
         applyPreferences();
 
@@ -298,7 +303,14 @@ public class GameOverlay {
             return false;
         });
 
-        mWindowManager.addView(mOverlayView, mLayoutParams);
+        try {
+            mWindowManager.addView(mOverlayView, mLayoutParams);
+        } catch (RuntimeException e) {
+            Log.w("GameOverlay", "Failed to add overlay", e);
+            mOverlayView = null;
+            mRootLayout = null;
+            return;
+        }
         mIsShowing = true;
         startUpdates();
     }
@@ -310,7 +322,11 @@ public class GameOverlay {
         if (!mIsShowing) return;
         mHandler.removeCallbacksAndMessages(null);
         if (mOverlayView != null) {
-            mWindowManager.removeView(mOverlayView);
+            try {
+                mWindowManager.removeView(mOverlayView);
+            } catch (RuntimeException e) {
+                Log.w("GameOverlay", "Failed to remove overlay", e);
+            }
             mOverlayView = null;
         }
         mIsShowing = false;
