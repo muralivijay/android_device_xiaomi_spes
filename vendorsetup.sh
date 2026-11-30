@@ -10,8 +10,8 @@ sleep 1
 rm -rf hardware/google/pixel/kernel_headers/Android.bp
 
 # Kernel & Vendor Sources
-git clone --depth=1 https://github.com/muralivijay/android_vendor_xiaomi_spes.git -b 17 vendor/xiaomi/spes
-git clone --depth=1 https://github.com/muralivijay/kernel_xiaomi_spes -b main-a16-sm8250-base kernel/xiaomi/sm6225
+[ -d vendor/xiaomi/spes ] || git clone --depth=1 https://github.com/muralivijay/android_vendor_xiaomi_spes.git -b 17 vendor/xiaomi/spes
+[ -d kernel/xiaomi/sm6225 ] || git clone --depth=1 https://github.com/muralivijay/kernel_xiaomi_spes -b main-a16-sm8250-base kernel/xiaomi/sm6225
 
 # Hardware/Xiaomi
 rm -fr hardware/xiaomi
@@ -35,12 +35,21 @@ cp device/qcom/sepolicy_vndr/legacy-um/qva/vendor/bengal/legacy-ims/hal_rcsservi
 
 # patchs
 echo -e "${color}apply patch to remove sounddose from audio interfaces ${end}"
-cp device/xiaomi/spes/patchs/0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch hardware/interfaces
-cd hardware/interfaces && git apply 0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch
-cd ../../
+sounddose_patch=0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch
+cp device/xiaomi/spes/patchs/$sounddose_patch hardware/interfaces
+if git -C hardware/interfaces apply --check $sounddose_patch; then
+    git -C hardware/interfaces apply $sounddose_patch
+elif git -C hardware/interfaces apply --reverse --check $sounddose_patch; then
+    echo "sounddose patch already applied"
+else
+    echo "WARNING: sounddose patch does not apply cleanly" >&2
+fi
 
 # Rename conflicting qti_kernel_headers in source
 sed -i 's/"qti_kernel_headers"/"qti_kernel_headers_old"/g' vendor/lineage/build/soong/Android.bp
 
 # Disable Android Go
 sed -i '/PRODUCT_VENDOR_PROPERTIES += \\/,/ro.config.low_ram=true \\/d' build/target/product/go_defaults_common.mk
+if grep -q 'ro.config.low_ram=true' build/target/product/go_defaults_common.mk; then
+    echo "WARNING: ro.config.low_ram still present, Go defaults not removed" >&2
+fi
