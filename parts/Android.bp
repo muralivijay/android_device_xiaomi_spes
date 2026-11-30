@@ -5,7 +5,7 @@
 //
 
 android_app {
-    name: "XiaomiParts",
+    name: "SpesParts",
 
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
@@ -24,13 +24,13 @@ android_app {
     },
 
     required: [
-        "privapp_whitelist_org.lineageos.settings.xml",
+        "privapp_whitelist_com.xiaomi.spes.parts.xml",
     ],
 }
 
 prebuilt_etc {
-    name: "privapp_whitelist_org.lineageos.settings.xml",
-    src: "permissions/privapp_whitelist_org.lineageos.settings.xml",
+    name: "privapp_whitelist_com.xiaomi.spes.parts.xml",
+    src: "permissions/privapp_whitelist_com.xiaomi.spes.parts.xml",
     sub_dir: "permissions",
     system_ext_specific: true,
 }
