@@ -169,9 +169,6 @@ on boot
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
 
-    # Gsort
-    chmod 777 /dev/block/sde59
-
     # Create directory used by display clients
     mkdir /data/vendor/display 0770 system graphics
 
