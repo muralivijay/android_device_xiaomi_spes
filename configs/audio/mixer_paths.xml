@@ -2620,6 +2620,14 @@
         <path name="speaker" />
     </path>
 
+    <path name="speaker-vbat-mono">
+        <path name="speaker-mono" />
+    </path>
+
+    <path name="speaker-vbat-mono-2">
+        <path name="speaker-mono-2" />
+    </path>
+
 
     <path name="speaker-hdk">
         <path name="speaker-mono" />
