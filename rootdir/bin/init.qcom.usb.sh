@@ -213,7 +213,7 @@ if [ -d /config/usb_gadget/g1/functions/uvc.0 ]; then
 
 	mkdir -p streaming/uncompressed/u/720p
 	echo 1280 > streaming/uncompressed/u/720p/wWidth
-	echo 720 > streaming/uncompressed/u/720p/wWidth
+	echo 720 > streaming/uncompressed/u/720p/wHeight
 	echo 29491200 > streaming/uncompressed/u/720p/dwMinBitRate
 	echo 29491200 > streaming/uncompressed/u/720p/dwMaxBitRate
 	echo 1843200 > streaming/uncompressed/u/720p/dwMaxVideoFrameBufferSize
@@ -225,7 +225,7 @@ if [ -d /config/usb_gadget/g1/functions/uvc.0 ]; then
 
 	mkdir -p streaming/mjpeg/m/720p
 	echo 1280 > streaming/mjpeg/m/720p/wWidth
-	echo 720 > streaming/mjpeg/m/720p/wWidth
+	echo 720 > streaming/mjpeg/m/720p/wHeight
 	echo 29491200 > streaming/mjpeg/m/720p/dwMinBitRate
 	echo 29491200 > streaming/mjpeg/m/720p/dwMaxBitRate
 	echo 1843200 > streaming/mjpeg/m/720p/dwMaxVideoFrameBufferSize
@@ -236,7 +236,7 @@ if [ -d /config/usb_gadget/g1/functions/uvc.0 ]; then
 
 	mkdir -p streaming/h264/h/960p
 	echo 1920 > streaming/h264/h/960p/wWidth
-	echo 960 > streaming/h264/h/960p/wWidth
+	echo 960 > streaming/h264/h/960p/wHeight
 	echo 40 > streaming/h264/h/960p/bLevelIDC
 	echo "333667\n" > streaming/h264/h/960p/dwFrameInterval
 
