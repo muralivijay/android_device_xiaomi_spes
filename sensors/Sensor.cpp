@@ -371,7 +371,7 @@ void UdfpsSensor::fillEventData(Event& event) {
 }
 
 bool UdfpsSensor::readFd(const int fd) {
-    char buffer[512];
+    char buffer[512] = {};
     int state = 0;
     int rc;
 
@@ -380,11 +380,12 @@ bool UdfpsSensor::readFd(const int fd) {
         ALOGE("failed to seek: %d", rc);
         return false;
     }
-    rc = read(fd, &buffer, sizeof(buffer));
-    if (rc < 0) {
+    rc = read(fd, buffer, sizeof(buffer) - 1);
+    if (rc <= 0) {
         ALOGE("failed to read state: %d", rc);
         return false;
     }
+    buffer[rc] = '\0';
     rc = sscanf(buffer, "%d,%d,%d", &mScreenX, &mScreenY, &state);
     if (rc == 1) {
         // If fod_press_status contains only one value,
