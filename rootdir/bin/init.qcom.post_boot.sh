@@ -33,8 +33,8 @@ function configure_zram() {
 
 # Set ZRAM size based on RAM variant
 if [ $MemTotal -le 4194304 ]; then
-    # 4GB RAM variant -> ~3.2GB ZRAM
-	    ZRAM_SIZE=3435973836
+    # 4GB RAM variant -> ~2.5GB ZRAM
+	    ZRAM_SIZE=2684354560
 elif [ $MemTotal -le 6291456 ]; then
     # 6GB RAM variant -> 4GB ZRAM
 	    ZRAM_SIZE=4294967296
