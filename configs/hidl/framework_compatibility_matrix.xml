@@ -124,6 +124,13 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <hal format="aidl" optional="true">
+         <name>vendor.aospa.power</name>
+        <interface>
+            <name>IPowerFeature</name>
+             <instance>default</instance>
+    </interface>
+   </hal>
     <hal format="hidl" optional="true">
         <name>com.dsi.ant</name>
         <version>1.0</version>
@@ -609,9 +616,8 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <hal format="hidl" optional="true">
+    <hal format="aidl" optional="true">
         <name>vendor.qti.hardware.wifi.supplicant</name>
-        <version>2.0-3</version>
         <interface>
             <name>ISupplicantVendor</name>
             <instance>default</instance>
