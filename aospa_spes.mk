@@ -17,6 +17,9 @@ $(call inherit-product, device/xiaomi/spes/device.mk)
 # Inherit from the AOSPA configuration.
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
+# sign build
+$(call inherit-product-if-exists, vendor/lineage-priv/keys/keys.mk)
+
 # Product Specifics
 PRODUCT_NAME := aospa_spes
 PRODUCT_DEVICE := spes
