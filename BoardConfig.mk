@@ -265,6 +265,11 @@ SOONG_CONFIG_ufsbsg_ufsframework := bsg
 BOARD_VNDK_VERSION := current
 
 # Sepolicy
+TARGET_EXCLUDE_QCOM_SEPOLICY := true
+ifeq ($(TARGET_EXCLUDE_QCOM_SEPOLICY),true)
+BOARD_USES_LEGACY_IMS_SEPOLICY := true
+include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
+endif
 include vendor/aospa/sepolicy/libion/sepolicy.mk
 #include device/xiaomi/sepolicy/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

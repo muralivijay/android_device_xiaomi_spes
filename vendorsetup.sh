@@ -44,6 +44,21 @@ if [ ! -d "$MEDIA_HAL_DIR/.git" ] || ! git -C "$MEDIA_HAL_DIR" remote -v 2>/dev/
     git clone --depth=1 "$LOS_MEDIA_REPO" -b "$LOS_MEDIA_BRANCH" "$MEDIA_HAL_DIR"
 fi
 
+# Clone LineageOS legacy-um sepolicy_vndr when TARGET_EXCLUDE_QCOM_SEPOLICY := true
+BOARD_CONFIG="device/xiaomi/spes/BoardConfig.mk"
+SEPOLICY_DIR="device/qcom/sepolicy_vndr/legacy-um"
+LOS_SEPOLICY_REPO="https://github.com/LineageOS/android_device_qcom_sepolicy_vndr.git"
+LOS_SEPOLICY_BRANCH="lineage-24.0-legacy-um"
+
+if grep -Eq '^[[:space:]]*TARGET_EXCLUDE_QCOM_SEPOLICY[[:space:]]*:=[[:space:]]*true' "$BOARD_CONFIG" 2>/dev/null; then
+    if [ ! -d "$SEPOLICY_DIR/.git" ] || ! git -C "$SEPOLICY_DIR" remote -v 2>/dev/null | grep -q "LineageOS/android_device_qcom_sepolicy_vndr"; then
+        echo "Cloning LineageOS sepolicy_vndr ($LOS_SEPOLICY_BRANCH) into $SEPOLICY_DIR..."
+        rm -rf "$SEPOLICY_DIR"
+        mkdir -p "$(dirname "$SEPOLICY_DIR")"
+        git clone --depth=1 "$LOS_SEPOLICY_REPO" -b "$LOS_SEPOLICY_BRANCH" "$SEPOLICY_DIR"
+    fi
+fi
+
 # patchs
 echo -e "${color}apply patch to remove sounddose from audio interfaces ${end}"
 cp device/xiaomi/spes/patchs/0001-interfaces-kill-android.hardware.audio.sounddose-ven.patch hardware/interfaces
