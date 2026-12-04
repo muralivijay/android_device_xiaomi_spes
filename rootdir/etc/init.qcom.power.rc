@@ -48,7 +48,8 @@ on property:sys.boot_completed=1
 
     # Optimize zRAM page-fault latency so cold anon pages use free zRAM
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/watermark_scale_factor 30
+    write /proc/sys/vm/min_free_kbytes 10240
+    write /proc/sys/vm/watermark_scale_factor 20
 
     # Setup runtime cpusets
     write /dev/cpuset/top-app/cpus 0-7
