@@ -16,6 +16,7 @@
 -->
 <permissions>
     <privapp-permissions package="com.xiaomi.spes.parts">
+        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
     </privapp-permissions>
 </permissions>
