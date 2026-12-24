@@ -45,5 +45,19 @@ else
     echo "WARNING: sounddose patch does not apply cleanly" >&2
 fi
 
+# Apply frameworks/opt/telephony patch for QtiTelephonyComponentFactory injection
+TELEPHONY_PATCH="device/xiaomi/spes/patchs/0001-TelephonyComponentFactory-Change-InjectedComponents-.patch"
+if [ -f "$TELEPHONY_PATCH" ]; then
+    if git -C frameworks/opt/telephony apply --reverse --check "../../../../$TELEPHONY_PATCH" >/dev/null 2>&1; then
+        echo "spes: frameworks/opt/telephony patch already applied"
+    elif git -C frameworks/opt/telephony apply --check "../../../../$TELEPHONY_PATCH" >/dev/null 2>&1; then
+        git -C frameworks/opt/telephony am "$PWD/$TELEPHONY_PATCH" 2>/dev/null || \
+            git -C frameworks/opt/telephony apply "$PWD/$TELEPHONY_PATCH"
+        echo "spes: Applied frameworks/opt/telephony patch"
+    else
+        echo "spes: WARNING - Failed to apply $TELEPHONY_PATCH"
+    fi
+fi
+
 # Rename conflicting qti_kernel_headers in source
 sed -i 's/"qti_kernel_headers"/"qti_kernel_headers_old"/g' vendor/lineage/build/soong/Android.bp

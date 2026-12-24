@@ -1,0 +1,33 @@
+From b67c807d94c0cbb4d579a3a05500c9d23230e092 Mon Sep 17 00:00:00 2001
+From: muralivijay <muralidharan9845@gmail.com>
+Date: Thu, 24 Dec 2026 23:11:07 +0000
+Subject: [PATCH] TelephonyComponentFactory: Change InjectedComponents class
+ visibility to public
+
+Make InjectedComponents accessible to injected vendor telephony
+components (such as QtiTelephonyComponentFactory) loaded via
+PathClassLoader from /system_ext/framework/qti-telephony-common.jar.
+Without public visibility, loading or instantiating the injected
+component factory fails at runtime.
+
+Signed-off-by: muralivijay <muralidharan9845@gmail.com>
+---
+ .../com/android/internal/telephony/data/DataServiceManager.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/java/com/android/internal/telephony/data/DataServiceManager.java b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+index 98857b3..8c30a5c 100644
+--- a/src/java/com/android/internal/telephony/data/DataServiceManager.java
++++ b/src/java/com/android/internal/telephony/data/DataServiceManager.java
+@@ -234,7 +234,7 @@ public class DataServiceManager extends Handler {
+         }
+     }
+ 
+-    private final class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
++    public class DataServiceCallbackWrapper extends IDataServiceCallback.Stub {
+ 
+         private final String mTag;
+ 
+-- 
+2.43.0
+
