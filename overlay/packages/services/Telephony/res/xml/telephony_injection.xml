@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<injection package="com.qualcomm.qti.internal.telephony.QtiTelephonyComponentFactory" jar="/system_ext/framework/qti-telephony-common.jar">
+    <components>
+        <component>com.android.internal.telephony.TelephonyComponentFactory</component>
+    </components>
+</injection>
